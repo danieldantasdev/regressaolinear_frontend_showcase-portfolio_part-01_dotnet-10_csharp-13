@@ -1,7 +1,12 @@
 @startuml
 title Diagrama de Interação (Visão Geral) - Regressão
 
-frame "Interaction" {
-  ref over User, System : Executa Arrastar Ponto e Recalculo (ver diag sequencia)
-}
+participant User
+participant System
+
+ref over User, System
+Executa Arrastar Ponto e Recalculo
+(ver diag sequencia)
+end ref
+
 @enduml
