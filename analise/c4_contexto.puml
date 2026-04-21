@@ -1,0 +1,9 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+title C4 Model - Contexto - Regressao Linear
+
+Person(user, "Avaliador", "Tech Lead acessando o portfólio.")
+System(lr_system, "Sistema Regressao Linear", "Site em WebAssembly demonstrando cálculos matemáticos.")
+
+Rel(user, lr_system, "Usa")
+@enduml

@@ -1,0 +1,8 @@
+@startuml
+title Diagrama de Estrutura Composta - Regressão
+
+component "Painel Principal" {
+  port "Dados SVG" as p1
+  component "Componente SVG" as c1
+}
+@enduml

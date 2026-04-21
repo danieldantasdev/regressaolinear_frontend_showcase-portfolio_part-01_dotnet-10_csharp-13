@@ -1,0 +1,10 @@
+@startuml
+title Diagrama de Comunicação - Regressão Linear
+
+actor Usuário as U
+rectangle "SVG" as SVG
+rectangle "Motor" as Motor
+
+U -right-> SVG : 1: Arrasta
+SVG -down-> Motor : 2: Requere calculos independentes
+@enduml

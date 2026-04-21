@@ -1,0 +1,18 @@
+@startuml
+title Diagrama de Tempo - Regressão Linear
+
+robust "Componente SVG" as SVG
+concise "Estado Renderizacao" as Render
+
+@0
+SVG is Ocioso
+Render is Pronto
+
+@10
+SVG is Arrastando
+Render is "Calculando (ms)"
+
+@15
+SVG is Ocioso
+Render is Pronto
+@enduml

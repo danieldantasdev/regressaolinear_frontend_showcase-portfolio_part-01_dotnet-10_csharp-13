@@ -1,0 +1,11 @@
+@startuml
+title Diagrama de Pacotes - Regressão Linear
+
+package "RegressaoLinear.Web" {
+  package "Componentes"
+  package "Core"
+}
+package "RegressaoLinear.Testes" {
+  package "Mocks"
+}
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+title C4 Model - Container - Regressao Linear
+
+Person(user, "Avaliador", "Acessando site estático")
+System_Boundary(c1, "Regressao Linear") {
+    Container(spa, "Blazor WebAssembly App", "C#, .NET 10, HTML/CSS", "Fornece a interface matemática reativa.")
+}
+
+Rel(user, spa, "Clica e Interage", "HTTPS/WSS")
+@enduml

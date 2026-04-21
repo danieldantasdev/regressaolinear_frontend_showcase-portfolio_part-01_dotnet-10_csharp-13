@@ -1,0 +1,23 @@
+@startuml
+title Diagrama de Classes - Regressão Linear
+
+class Ponto {
+  + double X
+  + double Y
+}
+
+class ResultadoRegressao {
+  + double CoeficienteAngularBeta
+  + double CoeficienteLinearAlfa
+  + double RQuadrado
+  + bool ContemCalculoValido
+  + string MensagemErroEstatistico
+}
+
+class MotorRegressaoLinear {
+  + static ResultadoRegressao CalcularCoeficientes(Ponto[])
+}
+
+MotorRegressaoLinear ..> ResultadoRegressao : "Cria"
+MotorRegressaoLinear ..> Ponto : "Processa"
+@enduml

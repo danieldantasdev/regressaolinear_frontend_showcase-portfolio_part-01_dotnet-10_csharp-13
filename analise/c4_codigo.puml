@@ -1,0 +1,16 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+title C4 Model - Código/Classes - Regressao Linear
+
+class Ponto {
+  double X
+  double Y
+}
+class ResultadoRegressao {
+  double CoeficienteAngularBeta
+  double RQuadrado
+}
+class MotorRegressaoLinear {
+  +ResultadoRegressao CalcularCoeficientes(Ponto[] lista)
+}
+@enduml

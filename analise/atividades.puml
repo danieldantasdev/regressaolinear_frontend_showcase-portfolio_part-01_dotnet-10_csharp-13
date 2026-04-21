@@ -1,0 +1,14 @@
+@startuml
+title Diagrama de Atividades - Regressão Linear
+
+start
+:Usuário Move Ponto no SVG;
+:Sistema Atualiza Coordenadas;
+if (Amostra Valida?) then (Sim)
+  :Motor Calcula Coeficientes;
+  :Atualiza Equacao MathJax/KaTeX;
+else (Não)
+  :Exibe Aviso Estatistico;
+endif
+stop
+@enduml

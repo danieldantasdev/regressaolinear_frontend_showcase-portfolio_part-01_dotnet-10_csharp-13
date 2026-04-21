@@ -1,0 +1,13 @@
+@startuml
+title Diagrama de Casos de Uso - Regressão Linear
+
+actor "Desenvolvedor/Recrutador" as User
+
+usecase "Visualizar Painel de Dashboard" as UC1
+usecase "Arrastar Pontos no Gráfico" as UC2
+usecase "Visualizar Equações Matemáticas Animadas" as UC3
+
+User -> UC1
+User -> UC2
+User -> UC3
+@enduml

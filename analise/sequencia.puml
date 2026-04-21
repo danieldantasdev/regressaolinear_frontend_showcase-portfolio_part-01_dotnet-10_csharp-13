@@ -1,0 +1,14 @@
+@startuml
+title Diagrama de Sequência - Regressão Linear
+
+actor Usuário as U
+participant "Componente SVG" as SVG
+participant "MotorRegressaoLinear" as Motor
+participant "Relatorio Matematico" as Rel
+
+U -> SVG: onpointeMove
+SVG -> Motor: CalcularCoeficientes()
+Motor --> SVG: ResultadoRegressao
+SVG -> Rel: Atualiza ViewModel
+Rel -> Rel: renderMath()
+@enduml

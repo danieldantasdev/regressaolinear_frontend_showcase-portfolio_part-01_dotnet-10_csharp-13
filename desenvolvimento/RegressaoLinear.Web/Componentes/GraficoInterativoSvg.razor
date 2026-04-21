@@ -1,0 +1,121 @@
+@using RegressaoLinear.Web.Core
+@inject IJSRuntime JSRuntime
+
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #121212; color: #E0E0E0; padding: 2rem;">
+    <h2 style="font-weight: 300;">Regressão Linear Simples</h2>
+    <p style="opacity: 0.8; font-size: 0.95rem;">Arraste os pontos interativos abaixo para ver o Blazor processar o método dos mínimos quadrados em tempo real.</p>
+    
+    <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+        
+        <!-- Componente de Canvas SVG -->
+        <div style="flex: 1;">
+            <svg width="600" height="400" style="background-color: #1e1e1e; border: 1px solid #333; border-radius: 8px;"
+                 @onpointermove="AoMoverPonto"
+                 @onpointerup="TerminarArraste"
+                 @onpointerleave="TerminarArraste">
+                
+                <!-- Reta de Regressão -->
+                @if (resultado.ContemCalculoValido)
+                {
+                    <line x1="0" y1="@(ObterYprojetado(0))" 
+                          x2="600" y2="@(ObterYprojetado(600))" 
+                          stroke="#00E676" stroke-width="2" stroke-dasharray="5,5" />
+                }
+
+                <!-- Pontos -->
+                @for (int i = 0; i < pontos.Count; i++)
+                {
+                    int indiceLocal = i;
+                    <circle cx="@pontos[indiceLocal].X" 
+                            cy="@pontos[indiceLocal].Y" 
+                            r="8" 
+                            fill="@(pontoArrastadoIndice == indiceLocal ? "#FF4081" : "#448AFF")" 
+                            style="cursor: pointer;"
+                            @onpointerdown="(e) => IniciarArraste(indiceLocal)" />
+                }
+            </svg>
+        </div>
+
+        <!-- Painel Matemático Formalizado -->
+        <div style="flex: 1; padding: 1.5rem; background-color: #1a1a1a; border-radius: 8px; border: 1px solid #333;">
+            <h3 style="margin-top: 0; font-weight: 400; color: #FFF;">Resultados Matemáticos</h3>
+            
+            @if (resultado.ContemCalculoValido)
+            {
+                <div style="margin-top: 1.5rem; font-size: 1.2rem;">
+                    <p><strong>Coeficiente Angular (&beta;):</strong> @resultado.CoeficienteAngularBeta.ToString("N4")</p>
+                    <p><strong>Coeficiente Linear (&alpha;):</strong> @resultado.CoeficienteLinearAlfa.ToString("N4")</p>
+                    <p><strong>R² (Nível de Determinaçção):</strong> @resultado.RQuadrado.ToString("P2")</p>
+                    
+                    <hr style="border-color: #333; margin: 2rem 0;" />
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Equação Estimada:</p>
+                    <div id="equacacaoBase" style="font-size: 1.4rem; color: #FF5252; margin-top: 0.5rem;">
+                        y = Bx + A
+                    </div>
+                    <div id="equacaoTarget" style="font-size: 1.4rem; color: #00E676; margin-top: 0.5rem;">
+                        y = @resultado.CoeficienteAngularBeta.ToString("N3")x + @resultado.CoeficienteLinearAlfa.ToString("N3")
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div style="color: #FF5252; padding: 1rem; border: 1px solid #FF5252; border-radius: 4px; background-color: rgba(255, 82, 82, 0.1);">
+                    @resultado.MensagemErroEstatistico
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Ponto> pontos = new()
+    {
+        new Ponto(100, 300),
+        new Ponto(200, 250),
+        new Ponto(300, 200),
+        new Ponto(400, 100),
+        new Ponto(500, 50)
+    };
+
+    private ResultadoRegressao resultado = new();
+    private int? pontoArrastadoIndice = null;
+
+    protected override void OnInitialized()
+    {
+        ProcessarRegressao();
+    }
+
+    private void IniciarArraste(int indice)
+    {
+        pontoArrastadoIndice = indice;
+    }
+
+    private void TerminarArraste()
+    {
+        pontoArrastadoIndice = null;
+    }
+
+    private void AoMoverPonto(PointerEventArgs e)
+    {
+        if (pontoArrastadoIndice.HasValue)
+        {
+            var p = pontos[pontoArrastadoIndice.Value];
+            p.X = Math.Clamp(e.OffsetX, 0, 600);
+            p.Y = Math.Clamp(e.OffsetY, 0, 400);
+
+            ProcessarRegressao();
+        }
+    }
+
+    private void ProcessarRegressao()
+    {
+        // O Blazor atualiza em tempo real e não afoga o processador. O(N).
+        resultado = MotorRegressaoLinear.CalcularCoeficientes(pontos.ToArray());
+    }
+
+    private double ObterYprojetado(double x)
+    {
+        if (!resultado.ContemCalculoValido) return 0;
+        return (resultado.CoeficienteAngularBeta * x) + resultado.CoeficienteLinearAlfa;
+    }
+}

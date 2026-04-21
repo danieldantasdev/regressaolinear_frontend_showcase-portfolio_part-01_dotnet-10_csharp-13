@@ -1,0 +1,9 @@
+@startuml
+title Diagrama de Componentes - Regressão Linear
+
+package "Aplicação Frontend" {
+  [Dashboard] --> [GraficoInterativoSvg]
+  [Dashboard] --> [RelatorioMatematico]
+  [GraficoInterativoSvg] --> [MotorRegressaoLinear]
+}
+@enduml

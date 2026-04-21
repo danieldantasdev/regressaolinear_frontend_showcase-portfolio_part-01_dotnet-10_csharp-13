@@ -1,0 +1,9 @@
+@startuml
+title Diagrama de Implantação - Regressão Linear
+
+node "Browser Cliente (WASM)" {
+  component "Blazor App (.NET 10)" {
+    artifact "RegressaoLinear.Web.dll"
+  }
+}
+@enduml

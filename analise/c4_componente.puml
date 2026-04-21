@@ -1,0 +1,13 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+title C4 Model - Componente - Regressao Linear
+
+Container_Boundary(spa, "Blazor WebAssembly") {
+    Component(svg, "SVG Interativo", "Razor", "Interface gráfica e eventos.")
+    Component(core, "Motor", "C# POCO", "Calcula variância e covariância absorta.")
+    Component(katex, "Render Matemática", "JS/Interop", "Formaliza texto para o recrutador ver.")
+}
+
+Rel(svg, core, "Envia lista")
+Rel(core, katex, "Alimenta equação")
+@enduml

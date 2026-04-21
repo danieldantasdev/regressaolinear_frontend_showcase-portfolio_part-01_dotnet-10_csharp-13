@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Objetos - Regressão Linear
+
+object "ponto1 : Ponto" as p1 {
+  X = 1
+  Y = 2
+}
+
+object "ponto2 : Ponto" as p2 {
+  X = 3
+  Y = 5
+}
+
+object "motor : MotorRegressaoLinear" as motor
+
+object "resultado : ResultadoRegressao" as res {
+  CoeficienteAngularBeta = 1.5
+  CoeficienteLinearAlfa = 0.5
+}
+@enduml
