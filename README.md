@@ -16,7 +16,7 @@ A visualização é composta por dois blocos principais:
 - Cálculo do R² (nível de determinação)
 - Renderização da equação estimada com feedback imediato
 
-![Exemplo da Interface Interativa](./analise/exemplo-1.png)
+![Exemplo da Interface Interativa](./analise/example-1.png)
 
 *Figura:* Exemplo da tela principal da aplicação demonstrando o gráfico com pontos interativos, reta de regressão ajustada dinamicamente e painel lateral com os coeficientes calculados.
 
