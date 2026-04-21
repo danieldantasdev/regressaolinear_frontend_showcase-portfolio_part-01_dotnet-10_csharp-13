@@ -3,6 +3,34 @@
 ## 1. Visão Geral do Projeto
 Este repositório contém a implementação acadêmica e prática de uma abstração matemática baseada no Método dos Mínimos Quadrados. O escopo primário reside em modelar a equação fundamental da regressão linear simples através de interfaces estritamente client-side, demonstrando o processamento computacional no navegador utilizando WebAssembly (.NET 10).
 
+### 1.1 Demonstração Visual da Interface
+
+A aplicação possui uma interface interativa responsável por demonstrar visualmente o comportamento da regressão linear simples em tempo real. O utilizador pode movimentar os pontos no plano cartesiano e observar instantaneamente a atualização dos coeficientes matemáticos calculados pelo método dos mínimos quadrados.
+
+A visualização é composta por dois blocos principais:
+
+- Área gráfica SVG com pontos arrastáveis
+- Painel lateral de resultados matemáticos
+- Atualização em tempo real da reta estimada
+- Exibição dinâmica dos coeficientes Alpha e Beta
+- Cálculo do R² (nível de determinação)
+- Renderização da equação estimada com feedback imediato
+
+![Exemplo da Interface Interativa](./analise/exemplo-1.png)
+
+*Figura:* Exemplo da tela principal da aplicação demonstrando o gráfico com pontos interativos, reta de regressão ajustada dinamicamente e painel lateral com os coeficientes calculados.
+
+#### Elementos demonstrados na interface
+
+- Coeficiente Angular (β)
+- Coeficiente Linear (α)
+- Equação estimada da reta
+- Percentual de aderência estatística (R²)
+- Atualização visual da linha de tendência
+- Reatividade em tempo real utilizando Blazor WebAssembly
+
+A tela apresentada reforça o objetivo principal do projeto: transformar conceitos estatísticos abstratos em uma experiência visual e didática de alta interatividade, preservando rigor matemático e transparência computacional.
+
 ## 2. Embasamento Teórico
 A regressão linear é uma abordagem estatística focada em modelar a relação entre uma variável escalar dependente (y) e uma variável explanatória independente (x). A estimativa dos coeficientes populacionais baseia-se na minimização da soma dos quadrados dos resíduos (as diferenças entre o valor linear previsto e a observação real no conjunto de dados).
 
